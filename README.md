@@ -1,80 +1,170 @@
 # 📧 Spam Email Classifier
 
-A beginner-friendly **Artificial Intelligence / Machine Learning** project that detects spam messages
-using **Natural Language Processing (NLP)**. It includes training code, a prediction CLI, a web app,
-automated tests and GitHub Actions CI.
+An AI-powered Spam Message Classification system built using Python, Machine Learning, and Natural Language Processing (NLP). It identifies whether a message is **Spam** or **Ham (Not Spam)** using TF-IDF vectorization and the Multinomial Naive Bayes algorithm.
 
-- **Model:** TF-IDF (unigrams + bigrams) → Multinomial Naive Bayes
-- **Dataset:** SMS Spam Collection (5,572 labelled messages, in `data/sms.tsv`)
-- **Accuracy:** ~98% on a held-out test set
-- **Web app:** Streamlit
+## 🚀 Project Overview
 
-## Project structure
+This project demonstrates how machine learning and NLP techniques can be used to classify text messages automatically. It includes model training, prediction functionality, a Streamlit web interface, automated testing, and GitHub Actions integration.
 
-```
-spam-email-classifier/
-├── app.py                   # Streamlit web app
-├── data/sms.tsv             # dataset (label <TAB> text)
-├── models/spam_model.joblib # trained model (auto-created if missing)
+## ✨ Features
+
+- Spam and Ham message classification
+- Natural Language Processing (NLP)
+- TF-IDF text vectorization
+- Multinomial Naive Bayes classification
+- Model training and evaluation
+- Command-line prediction support
+- Interactive Streamlit web interface
+- Automated testing using Pytest
+- GitHub Actions continuous integration
+
+## 🛠️ Technologies Used
+
+- Python
+- Machine Learning
+- Natural Language Processing (NLP)
+- Scikit-learn
+- TF-IDF Vectorization
+- Multinomial Naive Bayes
+- Streamlit
+- Joblib
+- Pytest
+- Git & GitHub
+
+## 🧠 Machine Learning Model
+
+The classifier follows this workflow:
+
+1. Text preprocessing
+2. TF-IDF feature extraction
+3. Multinomial Naive Bayes classification
+4. Spam or Ham prediction
+
+**Model:** TF-IDF (Unigrams + Bigrams) → Multinomial Naive Bayes
+
+**Dataset:** SMS Spam Collection (5,572 labelled messages)
+
+**Reported accuracy:** Approximately 98% on a held-out test set.
+
+## 📂 Project Structure
+
+```text
+Spam-email-classifier/
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+│
+├── data/
+│   └── sms.tsv
+│
+├── models/
+│   └── spam_model.joblib
+│
 ├── src/
-│   ├── train.py             # training + evaluation
-│   └── predict.py           # classify() function + CLI
-├── tests/test_model.py      # pytest tests
-├── .github/workflows/ci.yml # runs tests on every push
+│   ├── train.py
+│   └── predict.py
+│
+├── tests/
+│   └── test_model.py
+│
+├── app.py
 ├── requirements.txt
+├── README.md
 └── LICENSE
 ```
 
-## Run locally
+## ⚙️ Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Nishantkscode/Spam-email-classifier.git
+```
+
+### 2. Navigate to the project folder
+
+```bash
+cd Spam-email-classifier
+```
+
+### 3. Create a virtual environment
 
 ```bash
 python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
-pip install -r requirements.txt
-
-python -m src.train             # train and evaluate
-python -m src.predict "You won a free prize, click now!"   # CLI
-streamlit run app.py            # web app at http://localhost:8501
-python -m pytest                # run tests
 ```
 
-## Push to GitHub
+### 4. Activate the environment
 
-1. Create a new empty repository on GitHub (e.g. `spam-email-classifier`).
-2. In this folder run:
+**Windows:**
+```bash
+venv\Scripts\activate
+```
+
+**Linux / macOS:**
+```bash
+source venv/bin/activate
+```
+
+### 5. Install dependencies
 
 ```bash
-git init
-git add .
-git commit -m "Initial commit: spam email classifier"
-git branch -M main
-git remote add origin https://github.com/<your-username>/spam-email-classifier.git
-git push -u origin main
+pip install -r requirements.txt
 ```
 
-The **CI** workflow runs automatically under the repository's *Actions* tab.
+## ▶️ Run the Project
 
-## Deploy live (free)
+### Train the model
 
-GitHub Pages only hosts static sites, so a Python app needs a host. Streamlit Community Cloud is free and connects directly to GitHub:
+```bash
+python -m src.train
+```
 
-1. Go to https://share.streamlit.io and sign in with GitHub.
-2. Click **Create app** → choose your repository, branch `main`, main file `app.py`.
-3. Click **Deploy**. You get a public URL like `https://<your-app>.streamlit.app`.
-4. Add that link to your repo's README and About section.
+### Run prediction from the command line
 
-## How it works
+```bash
+python -m src.predict "You won a free prize, click now!"
+```
 
-1. **Vectorize:** TF-IDF turns each message into numeric word-importance features (stop words removed).
-2. **Classify:** Naive Bayes estimates the probability that the message is spam from those features.
-3. **Evaluate:** accuracy, confusion matrix, precision and recall on 20% held-out data.
+### Launch the Streamlit application locally
 
-## Ideas to improve
+```bash
+streamlit run app.py
+```
 
-- Try Logistic Regression or Linear SVM and compare scores
-- Add a confusion-matrix chart to the app
-- Train on a real email dataset (e.g. Enron or SpamAssassin)
+### Run automated tests
 
-## License
+```bash
+python -m pytest
+```
 
-MIT
+## 📊 Model Evaluation
+
+The model evaluation includes:
+
+- Accuracy
+- Precision
+- Recall
+- Confusion Matrix
+
+## 🔮 Future Improvements
+
+- Experiment with Logistic Regression and Linear SVM.
+- Improve text preprocessing.
+- Add confusion matrix visualizations.
+- Explore larger email spam datasets.
+- Improve model performance and generalization.
+
+## 👨‍💻 Developer
+
+**Nishant Kumar Sharma**
+
+GitHub: [Nishantkscode](https://github.com/Nishantkscode)
+
+## 📜 License
+
+This project is licensed under the MIT License.
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
